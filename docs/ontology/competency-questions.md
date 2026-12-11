@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Aprobado v1.0** (2026-12-11) |
+| Estado | **Aprobado v1.1** (2026-12-11) |
 | Fase | 0 (SPECIFY: ontología) |
 | Autor | Aaron, con asistencia de Claude |
 | Fecha | 2026-12-11 |
@@ -196,6 +196,8 @@ Los requerimientos no listados (NFR-01, 02, 03, 06, 08) no dependen de la ontolo
 
 ## 9. Riesgos y supuestos
 
+> **Estado vigente:** el estado actualizado de estos elementos se lleva en `docs/risks-and-decisions.md`. Esta tabla se conserva como registro de cuándo se identificaron.
+
 | ID | Tipo | Descripción | Mitigación propuesta |
 |---|---|---|---|
 | R-CQ-1 | Riesgo | 35 CQ más sus pruebas consumen tiempo del MVP (R-MVP-6) | Implementar las CQ por incremento, no todas en I1 |
@@ -204,6 +206,8 @@ Los requerimientos no listados (NFR-01, 02, 03, 06, 08) no dependen de la ontolo
 | S-CQ-1 | Supuesto | Un nivel de agrupación de notas basta para las consultas del MVP (D-6) | Revisar en el REVIEW de I1 |
 
 ## 10. Decisiones pendientes
+
+> **Estado vigente:** el estado actualizado de estos elementos se lleva en `docs/risks-and-decisions.md`. Esta tabla se conserva como registro de cuándo se identificaron.
 
 | ID | Decisión | Cuándo |
 |---|---|---|
@@ -217,3 +221,4 @@ Los requerimientos no listados (NFR-01, 02, 03, 06, 08) no dependen de la ontolo
 |---|---|---|
 | 0.1 | 2026-12-11 | Borrador inicial con las respuestas de Aaron a las preguntas de clarificación. |
 | 1.0 | 2026-12-11 | Aprobado por Aaron. |
+| 1.1 | 2026-12-11 | Notas que remiten a `risks-and-decisions.md` para el estado de riesgos, supuestos y DP. Sin cambios en las CQ. |

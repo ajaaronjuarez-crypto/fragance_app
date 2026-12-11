@@ -8,12 +8,15 @@ El proyecto sigue **Spec-Driven Development**: las especificaciones aprobadas en
 
 | Documento | Estado |
 |---|---|
-| [docs/vision.md](docs/vision.md) | Aprobado v1.1 |
+| [docs/vision.md](docs/vision.md) | Aprobado v1.2 |
 | [docs/constitution.md](docs/constitution.md) | Aprobado v1.0 |
-| [docs/mvp.md](docs/mvp.md) | Aprobado v1.0 |
-| [docs/ontology/competency-questions.md](docs/ontology/competency-questions.md) | Aprobado v1.0 |
+| [docs/mvp.md](docs/mvp.md) | Aprobado v1.1 |
+| [docs/ontology/competency-questions.md](docs/ontology/competency-questions.md) | Aprobado v1.1 |
+| [docs/risks-and-decisions.md](docs/risks-and-decisions.md) | Aprobado v1.0 |
+| [docs/roadmap.md](docs/roadmap.md) | Aprobado v1.0 |
+| [docs/project-status.md](docs/project-status.md) | Estado vigente del proyecto |
 
-Próximos documentos de la Fase 0: riesgos, decisiones pendientes, roadmap y criterios de éxito.
+El estado actual y el siguiente paso están en [docs/project-status.md](docs/project-status.md).
 
 ## Convenciones
 
