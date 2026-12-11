@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Borrador v0.1** (2026-12-11) |
+| Estado | **Aprobado v1.0** (2026-12-11) |
 | Fase | 0 (SPECIFY: ontología) |
 | Autor | Aaron, con asistencia de Claude |
 | Fecha | 2026-12-11 |
@@ -216,3 +216,4 @@ Los requerimientos no listados (NFR-01, 02, 03, 06, 08) no dependen de la ontolo
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 2026-12-11 | Borrador inicial con las respuestas de Aaron a las preguntas de clarificación. |
+| 1.0 | 2026-12-11 | Aprobado por Aaron. |
