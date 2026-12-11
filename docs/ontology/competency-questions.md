@@ -186,7 +186,7 @@ Se listan para que el modelo v0 no les cierre la puerta. Se detallan en el SPECI
 
 Los requerimientos no listados (NFR-01, 02, 03, 06, 08) no dependen de la ontología.
 
-## 8. Criterios de aceptación de la ontología v0 (propuesta)
+## 8. Criterios de aceptación de la ontología v0
 
 1. Cada CQ del MVP tiene, en PLAN, una consulta o validación asociada y un conjunto de datos de prueba con su respuesta esperada.
 2. Todas las CQ del incremento en curso responden correctamente antes de cerrar ese incremento (I1, I2 o I3).
