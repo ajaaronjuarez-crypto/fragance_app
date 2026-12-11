@@ -13,6 +13,12 @@
 
 ## 0. Preparación (una sola vez)
 
+La Terminal de macOS usa `zsh`, que por defecto no acepta comentarios (`# ...`) al final de un comando pegado. Ejecuta esto primero en cada ventana nueva:
+
+```bash
+setopt interactivecomments
+```
+
 ```bash
 brew install gh          # si no lo tienes
 gh auth login            # GitHub.com → HTTPS → navegador
