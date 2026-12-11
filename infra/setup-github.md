@@ -17,8 +17,15 @@
 brew install gh          # si no lo tienes
 gh auth login            # GitHub.com → HTTPS → navegador
 gh auth status           # debe mostrar tu usuario ajaaronjuarez-crypto
+
+# Copia local del repositorio (fuera de OneDrive/iCloud: la sincronización corrompe .git)
+mkdir -p ~/dev && cd ~/dev
+gh repo clone ajaaronjuarez-crypto/fragance_app   # si ya existe: cd fragance_app && git pull
+cd ~/dev/fragance_app
 export REPO=ajaaronjuarez-crypto/fragance_app
 ```
+
+Todos los comandos siguientes se ejecutan dentro de `~/dev/fragance_app`. Si abres otra ventana de la Terminal, repite las dos últimas líneas.
 
 ## 1. Escaneo de secretos, bloqueo de push y Dependabot (T-I0-01)
 
@@ -88,7 +95,7 @@ Qué impone `infra/github/ruleset-main.json`:
 | Sin `bypass_actors` | Ni siquiera tú como administrador puedes saltarte las reglas sin editar el ruleset (queda registrado) |
 
 ```bash
-cd ~/ruta/a/fragance_app && git pull   # para tener el archivo JSON
+cd ~/dev/fragance_app && git pull       # para tener el archivo JSON
 gh api -X POST "repos/$REPO/rulesets" --input infra/github/ruleset-main.json --jq '.id,.enforcement'
 ```
 
@@ -114,7 +121,7 @@ Esperado: `secret_scanning`, `secret_scanning_push_protection` y `dependabot_sec
 El token lo genera `infra/github/fake_github_token.py`: tiene el formato de un token de GitHub (con su checksum) pero es aleatorio, nunca fue emitido y no da acceso a nada. Nunca llega a `main`.
 
 ```bash
-cd ~/ruta/a/fragance_app
+cd ~/dev/fragance_app
 git switch -c test/push-protection
 echo "token = $(python3 infra/github/fake_github_token.py)" > push-protection-test.txt
 git add push-protection-test.txt && git commit -m "test: push protection (must be blocked)"
