@@ -3,8 +3,8 @@
 | Campo | Valor |
 |---|---|
 | Última actualización | 2026-12-11 |
-| Fase actual | **Fase 0: documentos aprobados**; falta que Aaron declare cerrada la fase |
-| Siguiente paso | Al cerrar la Fase 0: SPECIFY y PLAN de **I0 Fundaciones**, solo con aprobación de Aaron |
+| Fase actual | **Fase 0: cerrada** (Aaron, 2026-12-11, efectiva al fusionar el PR #4) |
+| Siguiente paso | SPECIFY de **I0 Fundaciones**, solo cuando Aaron lo indique |
 
 > Este documento se actualiza en cada PR que cambie el estado del proyecto (P14). Refleja el estado real, no el deseado.
 
