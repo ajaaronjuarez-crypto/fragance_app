@@ -1,0 +1,111 @@
+# T-I0-09 · FND-OPS-02 · AC-OPS-02, AC-APP-07
+# Deploys main to Cloud Run after CI passes on a push to main. Short-lived credentials via
+# Workload Identity Federation: the GCP provider only accepts this repository, refs/heads/main
+# and a workflow named exactly "deploy" (infra/setup-gcp.md §8). Do not rename it.
+name: deploy
+
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Only after a green CI run triggered by a push to main, and only once GCP is set up.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      REGION: ${{ vars.GCP_REGION }}
+      AR_REPO: ${{ vars.GCP_AR_REPO }}
+      SERVICE: fragrance-app
+      JOB: migrate
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+
+      - name: Build and push image
+        run: |
+          IMAGE="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${SERVICE}:${SHA}"
+          echo "IMAGE=${IMAGE}" >> "$GITHUB_ENV"
+          gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+          docker build --build-arg APP_VERSION="${SHA::7}" -t "${IMAGE}" .
+          docker push "${IMAGE}"
+
+      - name: Deploy and run the migrate job
+        run: |
+          gcloud run jobs deploy "${JOB}" \
+            --image="${IMAGE}" \
+            --region="${REGION}" \
+            --service-account="${{ vars.GCP_RUN_MIGRATE_SA }}" \
+            --set-secrets=APP_DATABASE_URL=db-url-migrate:latest \
+            --command=python --args=-m,fragrance_app.migrate \
+            --tasks=1 --max-retries=0 --task-timeout=300s \
+            --cpu=1 --memory=512Mi \
+            --quiet
+          gcloud run jobs execute "${JOB}" --region="${REGION}" --wait --quiet
+
+      - name: Deploy service
+        run: |
+          gcloud run deploy "${SERVICE}" \
+            --image="${IMAGE}" \
+            --region="${REGION}" \
+            --service-account="${{ vars.GCP_RUN_APP_SA }}" \
+            --min-instances=0 --max-instances=1 \
+            --cpu=1 --memory=512Mi --cpu-boost \
+            --concurrency=40 --timeout=30s \
+            --ingress=all \
+            --set-env-vars=APP_LOG_LEVEL=INFO \
+            --quiet
+          # Public access (allUsers invoker) is granted once by Aaron (infra/deploy-first.md);
+          # the deploy identity has no permission to change IAM.
+
+      - name: Smoke test
+        run: |
+          URL="$(gcloud run services describe "${SERVICE}" --region="${REGION}" --format='value(status.url)')"
+          echo "Service URL: ${URL}"
+          code=000
+          for _ in $(seq 1 10); do
+            code="$(curl -s -o /tmp/healthz.json -w '%{http_code}' "${URL}/healthz")"
+            if [ "${code}" = 200 ] && [ "$(cat /tmp/healthz.json)" = '{"status":"ok"}' ]; then
+              echo "healthz ok"; exit 0
+            fi
+            sleep 3
+          done
+          if [ "${code}" = 403 ]; then
+            echo "::warning::403 from Cloud Run: public access not granted yet (infra/deploy-first.md step 2)."
+            exit 0
+          fi
+          echo "::error::healthz failed with HTTP ${code}"; exit 1
+
+  skipped:
+    if: vars.GCP_PROJECT_ID == ''
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "::notice::GCP is not configured yet (infra/setup-gcp.md); deploy skipped."

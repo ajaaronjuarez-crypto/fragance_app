@@ -7,6 +7,8 @@ Pasos que Aaron ejecuta con sus cuentas, en este orden. Cada runbook termina con
 | 1 | [setup-github.md](setup-github.md) | T-I0-01, T-I0-06 | Terminal de la Mac (`gh`) o interfaz web de GitHub | ~45 min |
 | 2 | [setup-gcp.md](setup-gcp.md) | T-I0-07 | Cloud Shell (navegador) | ~2 h |
 | 3 | [setup-neon.md](setup-neon.md) | T-I0-08 | Consola de Neon y Cloud Shell | ~30 min |
+| 4 | [deploy-first.md](deploy-first.md) | T-I0-09 | GitHub Actions y Cloud Shell | ~20 min |
+| 5 | [spike-pwa-ios.md](../docs/specs/foundations/spike-pwa-ios.md) | T-I0-10 | iPhone | ~30 min + 7 días de espera |
 
 Reglas comunes:
 
