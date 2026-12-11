@@ -1,0 +1,313 @@
+# Contrato de la API de I0 Fundaciones (autenticación, sesión, spike de push y salud).
+# Estado: Aprobado v1.0 (2026-12-11). Fuente: plan.md §4.2 y ADR-0004.
+# En IMPLEMENT, el OpenAPI generado por FastAPI debe coincidir con este archivo (prueba de deriva en la CI).
+openapi: 3.1.0
+info:
+  title: Personal Fragrance Advisor API (I0)
+  version: 1.0.0
+  description: >
+    Mismo origen que la PWA. Todas las rutas bajo /api/v1 exigen sesión salvo las marcadas
+    con `security: []`. Los métodos que modifican datos exigen además el encabezado Origin del
+    propio host. Los errores usan el esquema Error y nunca exponen detalles internos (FND-SEC-09).
+servers:
+  - url: /
+security:
+  - sessionCookie: []
+paths:
+  /healthz:
+    get:
+      summary: Verificación de salud (FND-OPS-03)
+      security: []
+      responses:
+        "200":
+          description: Servicio en ejecución
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                additionalProperties: false
+                properties:
+                  status: { type: string, const: ok }
+
+  /api/v1/auth/bootstrap/options:
+    post:
+      summary: Inicia el arranque de la única cuenta (FND-AUTH-01)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [bootstrap_token, display_name]
+              additionalProperties: false
+              properties:
+                bootstrap_token: { type: string, minLength: 32, maxLength: 128 }
+                display_name: { type: string, minLength: 1, maxLength: 64 }
+      responses:
+        "200": { $ref: "#/components/responses/RegistrationOptions" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/v1/auth/bootstrap/verify:
+    post:
+      summary: Completa el arranque; registra la passkey y entrega los códigos de recuperación una sola vez
+      security: []
+      requestBody: { $ref: "#/components/requestBodies/CeremonyResult" }
+      responses:
+        "200":
+          description: Cuenta creada, sesión iniciada
+          headers:
+            Set-Cookie: { $ref: "#/components/headers/SessionCookie" }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RecoveryCodes" }
+        "400": { $ref: "#/components/responses/CeremonyFailed" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/v1/auth/login/options:
+    post:
+      summary: Opciones de autenticación con passkey detectable (FND-AUTH-02)
+      security: []
+      responses:
+        "200": { $ref: "#/components/responses/AuthenticationOptions" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/v1/auth/login/verify:
+    post:
+      summary: Verifica la passkey e inicia sesión
+      security: []
+      requestBody: { $ref: "#/components/requestBodies/CeremonyResult" }
+      responses:
+        "204":
+          description: Sesión iniciada
+          headers:
+            Set-Cookie: { $ref: "#/components/headers/SessionCookie" }
+        "400": { $ref: "#/components/responses/CeremonyFailed" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/v1/auth/logout:
+    post:
+      summary: Revoca la sesión en el servidor (FND-AUTH-04)
+      responses:
+        "204":
+          description: Sesión revocada y cookie eliminada
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/v1/auth/recovery/options:
+    post:
+      summary: Inicia la recuperación con un código de un solo uso (FND-AUTH-05)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [recovery_code]
+              additionalProperties: false
+              properties:
+                recovery_code: { type: string, minLength: 16, maxLength: 64 }
+      responses:
+        "200": { $ref: "#/components/responses/RegistrationOptions" }
+        "400": { $ref: "#/components/responses/CeremonyFailed" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/v1/auth/recovery/verify:
+    post:
+      summary: Registra la passkey nueva, consume el código y revoca todas las sesiones previas
+      security: []
+      requestBody: { $ref: "#/components/requestBodies/CeremonyResult" }
+      responses:
+        "204":
+          description: Passkey registrada; nueva sesión iniciada
+          headers:
+            Set-Cookie: { $ref: "#/components/headers/SessionCookie" }
+        "400": { $ref: "#/components/responses/CeremonyFailed" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/v1/auth/credentials/options:
+    post:
+      summary: Opciones para agregar otra passkey (por ejemplo, en la Mac). Exige acceso reciente
+      responses:
+        "200": { $ref: "#/components/responses/RegistrationOptions" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/ReauthRequired" }
+
+  /api/v1/auth/credentials/verify:
+    post:
+      summary: Registra la passkey adicional
+      requestBody: { $ref: "#/components/requestBodies/CeremonyResult" }
+      responses:
+        "204":
+          description: Passkey adicional registrada
+        "400": { $ref: "#/components/responses/CeremonyFailed" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/ReauthRequired" }
+
+  /api/v1/auth/recovery-codes/regenerate:
+    post:
+      summary: Invalida los códigos anteriores y entrega 10 nuevos. Exige acceso reciente
+      responses:
+        "200":
+          description: Códigos nuevos, mostrados una sola vez
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RecoveryCodes" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/ReauthRequired" }
+
+  /api/v1/me:
+    get:
+      summary: Usuario de la sesión actual (FND-APP-02, 03)
+      responses:
+        "200":
+          description: Sesión válida
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user_id, display_name, session_expires_at]
+                additionalProperties: false
+                properties:
+                  user_id: { type: string, format: uuid }
+                  display_name: { type: string }
+                  session_expires_at: { type: string, format: date-time }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/v1/push/subscriptions:
+    post:
+      summary: "Spike: registra una suscripción Web Push (FND-APP-06)"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [endpoint, keys]
+              additionalProperties: false
+              properties:
+                endpoint: { type: string, format: uri, maxLength: 2048 }
+                keys:
+                  type: object
+                  required: [p256dh, auth]
+                  additionalProperties: false
+                  properties:
+                    p256dh: { type: string, maxLength: 256 }
+                    auth: { type: string, maxLength: 64 }
+      responses:
+        "201": { description: Suscripción registrada }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+
+  /api/v1/push/test:
+    post:
+      summary: "Spike: envía una notificación de prueba a las suscripciones del usuario"
+      responses:
+        "202": { description: Notificación enviada al servicio de push }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: __Host-session
+      description: Token opaco de 256 bits. Secure, HttpOnly, SameSite=Strict, Path=/. Vence a los 30 días.
+
+  headers:
+    SessionCookie:
+      description: "__Host-session=<token>; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age=2592000"
+      schema: { type: string }
+
+  requestBodies:
+    CeremonyResult:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [challenge_id, credential]
+            additionalProperties: false
+            properties:
+              challenge_id: { type: string, format: uuid }
+              credential:
+                type: object
+                description: Respuesta de WebAuthn serializada en JSON (formato de @simplewebauthn/browser)
+
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      additionalProperties: false
+      properties:
+        error:
+          type: string
+          enum: [unauthorized, not_found, validation_error, ceremony_failed, reauth_required, too_many_requests, internal_error]
+    RecoveryCodes:
+      type: object
+      required: [recovery_codes]
+      additionalProperties: false
+      properties:
+        recovery_codes:
+          type: array
+          minItems: 10
+          maxItems: 10
+          items: { type: string }
+    CeremonyOptions:
+      type: object
+      required: [challenge_id, public_key]
+      additionalProperties: false
+      properties:
+        challenge_id: { type: string, format: uuid }
+        public_key:
+          type: object
+          description: PublicKeyCredentialCreationOptions o PublicKeyCredentialRequestOptions en JSON
+
+  responses:
+    RegistrationOptions:
+      description: Opciones de registro de passkey; el reto vence en 5 minutos y es de un solo uso
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/CeremonyOptions" }
+    AuthenticationOptions:
+      description: Opciones de autenticación; el reto vence en 5 minutos y es de un solo uso
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/CeremonyOptions" }
+    Unauthorized:
+      description: Sin sesión válida
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: Recurso inexistente o arranque ya consumido (respuesta idéntica en ambos casos)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    ValidationError:
+      description: Entrada inválida
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    CeremonyFailed:
+      description: La ceremonia o el código no son válidos (mensaje genérico, sin detalle del motivo)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    ReauthRequired:
+      description: La operación exige un acceso con passkey en los últimos 5 minutos
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    TooManyRequests:
+      description: Límite de intentos excedido; incluye Retry-After
+      headers:
+        Retry-After:
+          schema: { type: integer }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }

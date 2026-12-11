@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Aprobado v1.0** (2026-12-11) |
+| Estado | **Aprobado v1.1** (2026-12-11) |
 | Incremento | I0 Fundaciones |
 | Etapa SDD | SPECIFY + CLARIFY (aprobados) |
 | Autor | Aaron, con asistencia de Claude |
@@ -50,7 +50,7 @@ I0 no entrega valor de recomendación, pero reduce los riesgos de impacto alto q
 | C-10 | Ambientes | Local y producción en la nube, sin staging; solo se despliega lo fusionado en `main` |
 | C-11 | Costo | Preferir servicios sin tarjeta; si alguno la exige, alerta o tope en 5 USD y aprobación de Aaron antes del alta |
 | C-12 | Respaldo | En I0 se decide la estrategia (ADR DP-14) y se configura el respaldo automático; la restauración con datos reales se prueba en I1 |
-| C-13 | Dominio | El dominio definitivo queda fijado antes de capturar datos reales en I1, porque la autenticación puede quedar ligada a él |
+| C-13 | Dominio | *(v1.1, ADR-0006)* Mientras haya un solo usuario se usa la URL gratuita del proveedor; el dominio propio se fija cuando exista nombre de producto y siempre antes de compartir la app con otra persona. El procedimiento de cambio de dominio se documenta desde I0. *(v1.0 decía: fijarlo antes de capturar datos reales en I1)* |
 
 ## 4. Historias de usuario
 
@@ -127,7 +127,7 @@ I0 no entrega valor de recomendación, pero reduce los riesgos de impacto alto q
 | FND-OPS-04 | Hay una estimación documentada del costo mensual ≤ 10 USD para el MVP completo; se registra el costo real de cada mes desde I0 | C-11, CE-5 |
 | FND-OPS-05 | Se prefieren servicios sin tarjeta registrada. Si alguno la exige, se configura alerta o tope de gasto en 5 USD y Aaron aprueba antes del alta | C-11, P12 |
 | FND-OPS-06 | El respaldo automático de la base de datos está configurado según el ADR de DP-14, con destino, frecuencia, retención y cifrado definidos | C-12 |
-| FND-OPS-07 | El dominio definitivo de producción queda fijado antes del primer dato real de I1. Si la autenticación queda ligada al dominio, cambiarlo después exige una spec y un ADR | C-13, DP-15 |
+| FND-OPS-07 | El dominio de producción está decidido en un ADR (DP-15) y existe un procedimiento documentado para cambiarlo sin perder datos. El dominio propio se fija antes de compartir la app con otra persona; cambiarlo después de eso exige una spec y un ADR | C-13, DP-15 |
 
 ### 6.4 Documentación
 
@@ -192,7 +192,7 @@ Se aplican en el mismo PR, con motivo documentado:
 | Modelo de amenazas inicial aprobado | FND-DOC-02 |
 | Costo mensual estimado ≤ 10 USD | FND-OPS-04 |
 
-Criterios agregados en este CLARIFY: spike documentado (FND-DOC-06), sin conexión y persistencia (FND-APP-04, 05), recuperación probada (FND-AUTH-05), respaldo configurado (FND-OPS-06) y dominio fijado (FND-OPS-07).
+Criterios agregados en este CLARIFY: spike documentado (FND-DOC-06), sin conexión y persistencia (FND-APP-04, 05), recuperación probada (FND-AUTH-05), respaldo configurado (FND-OPS-06) y dominio decidido con procedimiento de cambio (FND-OPS-07).
 
 ## Historial de cambios
 
@@ -200,3 +200,4 @@ Criterios agregados en este CLARIFY: spike documentado (FND-DOC-06), sin conexi�
 |---|---|---|
 | 0.1 | 2026-12-11 | Borrador con las 12 respuestas de CLARIFY de Aaron y la observación del dominio. |
 | 1.0 | 2026-12-11 | Aprobado por Aaron. |
+| 1.1 | 2026-12-11 | Enmienda en PLAN (ADR-0006): C-13 y FND-OPS-07 permiten la URL gratuita mientras haya un solo usuario. Motivo: Aaron aún no tiene nombre de producto y, con un solo usuario, cambiar de dominio no pierde datos. |

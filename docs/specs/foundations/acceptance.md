@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Aprobado v1.0** (2026-12-11) |
-| Spec | `spec.md` v1.0 (mismo directorio) |
+| Estado | **Aprobado v1.1** (2026-12-11) |
+| Spec | `spec.md` v1.1 (mismo directorio) |
 | Fecha | 2026-12-11 |
 
 > Cada criterio tiene un método de verificación (P9): **Auto** (prueba automatizada en la CI), **Manual** (verificación en el iPhone o en la consola del proveedor, con evidencia anotada en el REVIEW) o **Doc** (documento aprobado por Aaron). Los nombres concretos de pruebas se asignan en `tasks.md` durante TASKS. Ningún criterio se marca como cumplido sin evidencia real (constitución §3.5).
@@ -66,7 +66,7 @@
 | AC-OPS-04 | FND-OPS-04 | Existe una estimación del costo mensual del MVP ≤ 10 USD, con supuestos, y el registro del costo real del primer mes | Doc |
 | AC-OPS-05 | FND-OPS-05 | Para cada proveedor con tarjeta registrada hay alerta o tope de 5 USD configurado y la aprobación de Aaron anotada | Manual |
 | AC-OPS-06 | FND-OPS-06 | La consola del proveedor muestra al menos un respaldo automático exitoso con la frecuencia y retención del ADR de DP-14 | Manual |
-| AC-OPS-07 | FND-OPS-07 | El ADR de DP-15 está aprobado y producción responde en el dominio definitivo | Doc + Manual |
+| AC-OPS-07 | FND-OPS-07 | El ADR de DP-15 está aprobado, producción responde en el dominio que decide y el procedimiento de cambio de dominio está en `security.md` | Doc + Manual |
 
 ## 5. Documentación
 
@@ -96,3 +96,4 @@ I0 se cierra cuando, con evidencia en el REVIEW:
 |---|---|---|
 | 0.1 | 2026-12-11 | Borrador inicial. |
 | 1.0 | 2026-12-11 | Aprobado por Aaron. |
+| 1.1 | 2026-12-11 | AC-OPS-07 alineado con la enmienda de `spec.md` v1.1 (ADR-0006). |

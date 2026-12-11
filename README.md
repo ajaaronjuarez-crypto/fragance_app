@@ -12,9 +12,14 @@ El proyecto sigue **Spec-Driven Development**: las especificaciones aprobadas en
 | [docs/constitution.md](docs/constitution.md) | Aprobado v1.0 |
 | [docs/mvp.md](docs/mvp.md) | Aprobado v1.1 |
 | [docs/ontology/competency-questions.md](docs/ontology/competency-questions.md) | Aprobado v1.1 |
-| [docs/risks-and-decisions.md](docs/risks-and-decisions.md) | Aprobado v1.1 |
+| [docs/risks-and-decisions.md](docs/risks-and-decisions.md) | Aprobado v1.2 |
 | [docs/roadmap.md](docs/roadmap.md) | Aprobado v1.1 |
-| [docs/specs/foundations/](docs/specs/foundations/) | I0 Fundaciones: spec y acceptance aprobados v1.0 |
+| [docs/specs/foundations/](docs/specs/foundations/) | I0 Fundaciones: spec y acceptance v1.1, plan v1.0 aprobados |
+| [docs/adr/](docs/adr/) | ADR-0001 a ADR-0006 aprobados |
+| [docs/architecture.md](docs/architecture.md) | Aprobado v1.0 |
+| [docs/security.md](docs/security.md) | Aprobado v1.0 |
+| [docs/threat-model.md](docs/threat-model.md) | Aprobado v1.0 |
+| [docs/glossary.md](docs/glossary.md) | Aprobado v1.0 |
 | [docs/project-status.md](docs/project-status.md) | Estado vigente del proyecto |
 
 El estado actual y el siguiente paso están en [docs/project-status.md](docs/project-status.md).
