@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Aprobado v1.0** (2026-12-11) |
+| Estado | **Aprobado v1.1** (2026-12-11) |
 | Fase | 0 (cierre) |
 | Fecha | 2026-12-11 |
 | Depende de | `vision.md` v1.2, `mvp.md` v1.1, `risks-and-decisions.md` |
@@ -32,20 +32,20 @@ Cada etapa recorre el ciclo SDD completo (SPECIFY → CLARIFY → PLAN → TASKS
 
 ### I0 Fundaciones
 - **Objetivo:** decidir la arquitectura base y probar en el iPhone lo que más riesgo tiene, antes de construir funcionalidades.
-- **Documentos:** `architecture.md`, `security.md`, `threat-model.md`, `glossary.md` (inicial), ADR de DP-1, DP-3, DP-5, DP-6, DP-7 y DP-14.
+- **Documentos:** `architecture.md`, `security.md`, `threat-model.md`, `glossary.md` (inicial), ADR de DP-1, DP-3, DP-5, DP-6, DP-14 y DP-15. Spec: `docs/specs/foundations/` (DP-7 se difiere a I2).
 - **Spike:** PWA instalada en la pantalla de inicio: almacenamiento local, funcionamiento sin conexión, notificación push y autenticación (R-PRJ-6).
 - **Criterio de salida:** PWA instalada en el iPhone con inicio de sesión funcional sobre el backend en la nube; ADR aprobados; escaneo de secretos activo en el repositorio; modelo de amenazas inicial aprobado; costo mensual estimado ≤ 10 USD.
 
 ### I1 Inventario
-- **Documentos:** `specs/inventory/` (spec, plan, tasks, acceptance), `data-sources.md`; resuelve DP-9, DP-11 y DP-12.
+- **Documentos:** `docs/specs/inventory/` (spec, plan, tasks, acceptance), `data-sources.md`; resuelve DP-9, DP-11 y DP-12.
 - **Criterio de salida:** los criterios de I1 de `mvp.md` §6, las CQ de I1 en verde y el respaldo probado con una restauración (DP-14).
 
 ### I2 Recomendación
-- **Documentos:** `specs/daily-recommendation/`, `evaluation.md`; resuelve DP-8, DP-10 y DP-13.
+- **Documentos:** `docs/specs/daily-recommendation/`, `evaluation.md`; resuelve DP-7, DP-8, DP-10 y DP-13.
 - **Criterio de salida:** los criterios de I2 de `mvp.md` §6 y las CQ de I2 en verde.
 
 ### I3 Registro
-- **Documentos:** `specs/usage-log/`.
+- **Documentos:** `docs/specs/usage-log/`.
 - **Criterio de salida:** los criterios de I3 de `mvp.md` §6 y las CQ de I3 en verde.
 
 ### Evaluación del MVP
@@ -86,3 +86,4 @@ Se mantienen los criterios CE-1 a CE-6 de `vision.md` §6, medidos a 6 meses del
 |---|---|---|
 | 0.1 | 2026-12-11 | Borrador inicial con las respuestas de Aaron del cierre de la Fase 0. |
 | 1.0 | 2026-12-11 | Aprobado por Aaron. |
+| 1.1 | 2026-12-11 | SPECIFY de I0: DP-7 pasa a I2, se agrega DP-15 a I0 y las specs viven en `docs/specs/`. |

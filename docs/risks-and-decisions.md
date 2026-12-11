@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Aprobado v1.0** (2026-12-11) |
+| Estado | **Aprobado v1.1** (2026-12-11) |
 | Fase | 0 (cierre) |
 | Fecha | 2026-12-11 |
 | Depende de | `vision.md` v1.2, `constitution.md` v1.0, `mvp.md` v1.1, `ontology/competency-questions.md` v1.1 |
@@ -21,7 +21,7 @@
 
 ## 2. Riesgos
 
-### 2.1 Riesgos de proyecto (nuevos, Propuesta)
+### 2.1 Riesgos de proyecto
 
 | ID | Riesgo | Prob. | Impacto | Mitigación propuesta | Revisión | Estado |
 |---|---|---|---|---|---|---|
@@ -34,6 +34,7 @@
 | R-PRJ-7 | Costo del LLM cuando llegue el asistente o la redacción de explicaciones | Baja | Medio | Sin LLM en el MVP; límites de uso y alerta de gasto (P12); CE-5 | PLAN del asistente | Abierto |
 | R-PRJ-8 | Curva de aprendizaje de desarrollo iOS nativo | Media | Medio | PWA primero (DP-1); la app nativa llega cuando CE-1 esté validado; acompañamiento reforzado en esa etapa | Antes de la app nativa | Mitigado parcialmente |
 | R-PRJ-9 | CE-2 no se puede evaluar a tiempo: la próxima compra se estima para junio de 2027 y el asesor de compras no se prioriza | Alta | Bajo | Antes de esa compra, análisis manual asistido con las consultas de la ontología sobre el inventario (sin construir el asesor); o aceptar que CE-2 se mide con una compra posterior | Al cerrar la evaluación del MVP | Abierto |
+| R-PRJ-10 | Pérdida de acceso: si se pierde el iPhone y la recuperación falla, Aaron queda fuera de sus datos | Baja | Alto | Recuperación documentada y probada en I0 (FND-AUTH-05); respaldo exportable (MVP-NFR-05) | I0 y cada REVIEW | Abierto |
 
 ### 2.2 Riesgos del MVP (de `mvp.md` §9)
 
@@ -64,6 +65,7 @@
 | S-2 | Ubicación a nivel ciudad basta para el clima | `vision.md` | Comparar recomendaciones con el clima percibido | REVIEW de I2 | Por validar |
 | S-3 | 11 a 20 perfumes son manejables con captura manual | `vision.md` | Tiempo real de captura en I1 (R-MVP-1) | REVIEW de I1 | Por validar |
 | S-CQ-1 | Un nivel de agrupación de notas basta para el MVP | `competency-questions.md` | Consultas de I1 respondidas sin ambigüedad | REVIEW de I1 | Por validar |
+| S-I0-1 | El acceso biométrico sin contraseña funciona en una PWA instalada en iOS sin cuenta de Apple Developer | `specs/foundations/spec.md` | Spike de I0; si se refuta, se reabre DP-5 | I0 | Por validar |
 
 ## 4. Decisiones pendientes
 
@@ -75,7 +77,7 @@
 | DP-4 | Viabilidad del widget sin cuenta de pago, o pagar Apple Developer Program | `vision.md` | Antes de la etapa de app nativa | Abierta |
 | DP-5 | Autenticación de la PWA (por ejemplo, passkeys con Face ID) | `mvp.md` | PLAN de I0 | Abierta |
 | DP-6 | Almacenamiento de datos y de la ontología (relacional, triple store o híbrido) | `mvp.md` | PLAN de I0 | Abierta |
-| DP-7 | Servicio de clima (candidato: Open-Meteo) | `mvp.md` | PLAN de I0 (o de I2) | Abierta |
+| DP-7 | Servicio de clima (candidato: Open-Meteo) | `mvp.md` | PLAN de I2 (diferida desde I0 por `specs/foundations/spec.md` C-3) | Abierta |
 | DP-8 | Parámetros de la variedad reproducible y pesos iniciales | `mvp.md` | PLAN de I2 | Abierta |
 | DP-9 | Fuentes preferentes de datos factuales y su licencia | `mvp.md` | SPECIFY de I1 (alimenta `data-sources.md`) | Abierta |
 | DP-10 | Reglas iniciales de inferencia de adecuación y quién las respalda | `competency-questions.md` | SPECIFY de I2 | Abierta |
@@ -83,6 +85,7 @@
 | DP-12 | Criterio ante fuentes en conflicto | `competency-questions.md` | SPECIFY de I1 | Abierta |
 | DP-13 | Método y umbral para evaluar la calidad de las explicaciones (H-3) | Nueva (Propuesta), deriva de `mvp.md` §7 | `evaluation.md`, antes de terminar I2 | Abierta |
 | DP-14 | Estrategia de respaldo y recuperación: frecuencia, destino, cifrado y prueba de restauración | Nueva (Propuesta), deriva de MVP-NFR-05 y R-PRJ-4 | PLAN de I0 | Abierta |
+| DP-15 | Dominio definitivo de producción (la autenticación puede quedar ligada a él); fijarlo antes del primer dato real de I1 | `specs/foundations/spec.md` C-13 | PLAN de I0 | Abierta |
 
 ## Historial de cambios
 
@@ -90,3 +93,4 @@
 |---|---|---|
 | 0.1 | 2026-12-11 | Borrador: consolida riesgos, supuestos y DP de los documentos aprobados; agrega R-PRJ-1..9, DP-13 y DP-14. |
 | 1.0 | 2026-12-11 | Aprobado por Aaron. |
+| 1.1 | 2026-12-11 | SPECIFY de I0 aprobado: DP-7 pasa a PLAN de I2; nuevas DP-15, R-PRJ-10 y S-I0-1. |
