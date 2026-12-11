@@ -1,0 +1,126 @@
+# T-I0-05 · FND-SEC-02, FND-SEC-03, FND-SEC-05 · AC-SEC-05
+# Minimal CI on every PR and on main. Public repository: least-privilege token,
+# no secrets, third-party actions pinned by commit SHA (plan.md §6.2).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_VERSION: "8.30.1"
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+
+jobs:
+  secrets:
+    name: secret scan (gitleaks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks (checksum verified)
+        run: |
+          curl -sSfL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum --check --strict
+          tar -xzf gitleaks.tar.gz gitleaks
+      - name: Scan full git history
+        run: ./gitleaks git --redact --no-banner --exit-code 1 .
+
+  backend:
+    name: backend (ruff, mypy, pytest, pip-audit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.32"
+          python-version: "3.13"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --frozen
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Type check
+        run: uv run mypy
+      - name: Tests
+        run: uv run pytest
+      - name: Dependency audit (runtime and dev, hashes required)
+        run: |
+          uv export --frozen --all-groups --no-emit-project --format requirements-txt -o "$RUNNER_TEMP/requirements.txt"
+          uv run pip-audit -r "$RUNNER_TEMP/requirements.txt" --disable-pip --require-hashes --strict
+
+  frontend:
+    name: frontend (eslint, svelte-check, vitest, npm audit, build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-fund
+      - run: npm run lint
+      - run: npm run check
+      - run: npm test
+      - name: Dependency audit (fails on high and critical)
+        run: npm audit --audit-level=high
+      - run: npm run build
+
+  image:
+    name: container image (build and smoke test)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build image
+        run: |
+          docker build \
+            --build-arg APP_VERSION="${GITHUB_SHA::7}" \
+            -t fragrance-app:ci .
+      - name: Smoke test (/healthz, PWA shell, security headers, non-root)
+        run: |
+          docker run -d --name app -p 127.0.0.1:8080:8080 fragrance-app:ci
+          for _ in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8080/healthz && break
+            sleep 1
+          done
+          test "$(curl -sf http://127.0.0.1:8080/healthz)" = '{"status":"ok"}'
+          curl -sf http://127.0.0.1:8080/ | grep -q '<div id="app">'
+          curl -sf http://127.0.0.1:8080/manifest.webmanifest | grep -q '"display":"standalone"'
+          curl -sfI http://127.0.0.1:8080/ | grep -qi "^content-security-policy: default-src 'self'"
+          if curl -sfI http://127.0.0.1:8080/healthz | grep -qi '^server:'; then
+            echo "Server header must not be sent" >&2; exit 1
+          fi
+          test "$(docker exec app id -u)" != "0"
+      - name: Container logs
+        if: always()
+        run: docker logs app || true
