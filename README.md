@@ -10,8 +10,9 @@ El proyecto sigue **Spec-Driven Development**: las especificaciones aprobadas en
 |---|---|
 | [docs/vision.md](docs/vision.md) | Aprobado v1.1 |
 | [docs/constitution.md](docs/constitution.md) | Aprobado v1.0 |
+| [docs/mvp.md](docs/mvp.md) | Aprobado v1.0 |
 
-Próximos documentos de la Fase 0: definición del MVP, alcance y exclusiones, preguntas de competencia de la ontología, riesgos, decisiones pendientes, roadmap y criterios de éxito.
+Próximos documentos de la Fase 0: preguntas de competencia de la ontología, riesgos, decisiones pendientes, roadmap y criterios de éxito.
 
 ## Convenciones
 
