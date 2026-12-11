@@ -3,8 +3,8 @@
 | Campo | Valor |
 |---|---|
 | Última actualización | 2026-12-11 |
-| Fase actual | **I0 Fundaciones:** SPECIFY, CLARIFY y PLAN aprobados (2026-12-11) |
-| Siguiente paso | TASKS de **I0 Fundaciones**, solo cuando Aaron lo indique |
+| Fase actual | **I0 Fundaciones:** SPECIFY, CLARIFY, PLAN y TASKS aprobados (2026-12-11) |
+| Siguiente paso | IMPLEMENT de **I0 Fundaciones** (empieza por T-I0-01 a 05), solo cuando Aaron lo indique |
 
 > Este documento se actualiza en cada PR que cambie el estado del proyecto (P14). Refleja el estado real, no el deseado.
 
@@ -19,8 +19,9 @@
 | `docs/risks-and-decisions.md` | 1.2 | Aprobado |
 | `docs/roadmap.md` | 1.1 | Aprobado |
 | `docs/specs/foundations/spec.md` | 1.1 | Aprobado |
-| `docs/specs/foundations/acceptance.md` | 1.1 | Aprobado |
+| `docs/specs/foundations/acceptance.md` | 1.2 | Aprobado |
 | `docs/specs/foundations/plan.md` | 1.0 | Aprobado |
+| `docs/specs/foundations/tasks.md` | 1.0 | Aprobado (27 tareas) |
 | `docs/specs/foundations/contracts/auth-api.yaml` | 1.0 | Aprobado |
 | `docs/adr/` (ADR-0001 a 0006) | — | Aprobados |
 | `docs/architecture.md` | 1.0 | Aprobado |
@@ -36,7 +37,6 @@
 | `data-sources.md` | SPECIFY de I1 |
 | `evaluation.md` | SPECIFY de I2 |
 | `docs/specs/<funcionalidad>/` (spec, plan, tasks, acceptance, contracts) | SPECIFY de cada incremento |
-| `docs/specs/foundations/tasks.md` | TASKS de I0 |
 | `docs/specs/foundations/spike-pwa-ios.md` | IMPLEMENT de I0 |
 
 ## 2. Resumen de decisiones pendientes
@@ -85,3 +85,4 @@ Los de impacto alto y probabilidad media o alta. Detalle en `risks-and-decisions
 | 2026-12-11 | Creación al cierre de la Fase 0. |
 | 2026-12-11 | SPECIFY y CLARIFY de I0 Fundaciones aprobados; DP-7 pasa a I2; nuevas DP-15, R-PRJ-10 y S-I0-1. |
 | 2026-12-11 | PLAN de I0 aprobado: plan, contrato de autenticación, 6 ADR, arquitectura, seguridad, modelo de amenazas y glosario; spec v1.1 (dominio); repositorio público. |
+| 2026-12-11 | TASKS de I0 aprobado: 27 tareas en 3 fases; acceptance v1.2 (AC-OPS-04). |

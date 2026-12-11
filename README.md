@@ -14,7 +14,7 @@ El proyecto sigue **Spec-Driven Development**: las especificaciones aprobadas en
 | [docs/ontology/competency-questions.md](docs/ontology/competency-questions.md) | Aprobado v1.1 |
 | [docs/risks-and-decisions.md](docs/risks-and-decisions.md) | Aprobado v1.2 |
 | [docs/roadmap.md](docs/roadmap.md) | Aprobado v1.1 |
-| [docs/specs/foundations/](docs/specs/foundations/) | I0 Fundaciones: spec y acceptance v1.1, plan v1.0 aprobados |
+| [docs/specs/foundations/](docs/specs/foundations/) | I0 Fundaciones: spec v1.1, acceptance v1.2, plan y tasks v1.0 aprobados |
 | [docs/adr/](docs/adr/) | ADR-0001 a ADR-0006 aprobados |
 | [docs/architecture.md](docs/architecture.md) | Aprobado v1.0 |
 | [docs/security.md](docs/security.md) | Aprobado v1.0 |

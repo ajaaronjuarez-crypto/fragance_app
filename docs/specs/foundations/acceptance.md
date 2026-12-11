@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Aprobado v1.1** (2026-12-11) |
+| Estado | **Aprobado v1.2** (2026-12-11) |
 | Spec | `spec.md` v1.1 (mismo directorio) |
 | Fecha | 2026-12-11 |
 
@@ -63,7 +63,7 @@
 | AC-OPS-01 | FND-OPS-01 | `architecture.md` documenta los dos ambientes y cómo levantar el local | Doc |
 | AC-OPS-02 | FND-OPS-02 | El despliegue a producción solo se dispara desde `main`; no hay ruta documentada ni configurada para desplegar otra rama | Manual |
 | AC-OPS-03 | FND-OPS-03 | La verificación de salud responde sin sesión y sin revelar datos ni versiones de componentes | Auto |
-| AC-OPS-04 | FND-OPS-04 | Existe una estimación del costo mensual del MVP ≤ 10 USD, con supuestos, y el registro del costo real del primer mes | Doc |
+| AC-OPS-04 | FND-OPS-04 | Existe una estimación del costo mensual del MVP ≤ 10 USD, con supuestos, y el registro del costo real a la fecha de cierre de I0. El costo del primer mes completo se registra en el REVIEW de I1 | Doc |
 | AC-OPS-05 | FND-OPS-05 | Para cada proveedor con tarjeta registrada hay alerta o tope de 5 USD configurado y la aprobación de Aaron anotada | Manual |
 | AC-OPS-06 | FND-OPS-06 | La consola del proveedor muestra al menos un respaldo automático exitoso con la frecuencia y retención del ADR de DP-14 | Manual |
 | AC-OPS-07 | FND-OPS-07 | El ADR de DP-15 está aprobado, producción responde en el dominio que decide y el procedimiento de cambio de dominio está en `security.md` | Doc + Manual |
@@ -97,3 +97,4 @@ I0 se cierra cuando, con evidencia en el REVIEW:
 | 0.1 | 2026-12-11 | Borrador inicial. |
 | 1.0 | 2026-12-11 | Aprobado por Aaron. |
 | 1.1 | 2026-12-11 | AC-OPS-07 alineado con la enmienda de `spec.md` v1.1 (ADR-0006). |
+| 1.2 | 2026-12-11 | AC-OPS-04: costo real a la fecha de cierre de I0; el mes completo pasa al REVIEW de I1 (I0 dura menos de un mes). Aprobado por Aaron en TASKS. |
