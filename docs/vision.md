@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Aprobado v1.0** (2026-12-11) |
+| Estado | **Aprobado v1.1** (2026-12-11) |
 | Fase | 0 (SPECIFY: visión) |
 | Autor | Aaron, con asistencia de Claude |
 | Fecha | 2026-12-11 |
@@ -35,7 +35,8 @@ Un asesor personal de perfumería para iPhone que me dice, en menos de 30 segund
 ## 5. Experiencia objetivo
 
 - **Recomendación diaria:** en menos de 30 segundos y un máximo de 3 toques, con contexto elegido mediante **opciones predefinidas** (ocasión, vestimenta, espacio abierto o cerrado, duración requerida). El clima se obtiene automáticamente.
-- **Widget de iOS** con la recomendación del día como canal principal de consulta rápida.
+- **Cliente del MVP: web app instalable (PWA)** en el iPhone, con notificación matutina de "tu perfume de hoy" y acceso en un toque desde la pantalla de inicio.
+- **App nativa SwiftUI con widget de iOS** en un incremento posterior, cuando el uso diario (CE-1) esté validado y justifique la cuota de Apple Developer.
 - **Registro diario ligero:** qué usé, en qué contexto y qué tan satisfecho quedé, con opciones predefinidas y no con texto libre.
 - **Funcionamiento sin conexión** al menos para inventario y última recomendación.
 - **Asistente conversacional:** deseable, **no prioritario**. Llega después de que las recomendaciones deterministas funcionen.
@@ -96,7 +97,14 @@ Gestión de colección, recomendación diaria explicada, widget, registro de uso
 
 | ID | Decisión | Opciones | Cuándo |
 |---|---|---|---|
-| DP-1 | Distribución de la app | Apple ID gratuito (reinstalar cada 7 días) frente a Apple Developer Program (99 USD al año, permite TestFlight para amigos) | Antes de la fase PLAN del MVP |
+| DP-1 | ~~Distribución de la app~~ **Resuelta 2026-12-11:** PWA primero, nativo después. Se formaliza como ADR en la fase PLAN. | — | — |
 | DP-2 | Proveedor de LLM en la nube y política de datos | Se evaluará con costo, retención de datos y calidad | Fase PLAN del asistente |
 | DP-3 | Proveedor de hosting del backend | Opciones gratuitas o de bajo costo | Fase PLAN del MVP |
-| DP-4 | Viabilidad del widget sin cuenta de pago | Spike técnico de verificación | Antes de comprometer el widget en el MVP |
+| DP-4 | Viabilidad del widget sin cuenta de pago | Spike técnico, o pagar Apple Developer Program al pasar a la app nativa | Antes del incremento de app nativa |
+
+## Historial de cambios
+
+| Versión | Fecha | Cambio |
+|---|---|---|
+| 1.0 | 2026-12-11 | Versión aprobada inicial. |
+| 1.1 | 2026-12-11 | Aaron decide PWA primero y app nativa con widget después (resuelve DP-1). |
