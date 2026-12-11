@@ -24,6 +24,15 @@ El proyecto sigue **Spec-Driven Development**: las especificaciones aprobadas en
 
 El estado actual y el siguiente paso están en [docs/project-status.md](docs/project-status.md).
 
+## Código
+
+| Directorio | Contenido |
+|---|---|
+| [backend/](backend/) | API FastAPI (Python 3.13, `uv`) que también sirve la PWA |
+| [frontend/](frontend/) | PWA Svelte 5 + Vite + TypeScript |
+| `Dockerfile`, `compose.yaml` | Imagen única y ambiente local (`docker compose up --build`) |
+| [.github/workflows/](.github/workflows/) | CI en cada PR |
+
 ## Convenciones
 
 - Documentación en español; código y nombres técnicos en inglés.

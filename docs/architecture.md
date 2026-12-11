@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Aprobado v1.0** (2026-12-11) |
+| Estado | **Aprobado v1.1** (2026-12-11) |
 | Alcance | I0 Fundaciones; se amplía en cada incremento |
 | Fecha | 2026-12-11 |
 | Depende de | `specs/foundations/plan.md`, ADR-0001 a ADR-0006 |
@@ -83,6 +83,17 @@ flowchart TB
 | Producción | Cloud Run | Neon | Uso real |
 
 No hay staging (C-10). Producción solo recibe lo fusionado en `main`.
+
+### Cómo levantar el ambiente local (AC-OPS-01, T-I0-04)
+Requisitos: Docker Desktop en la Mac. Desde la raíz del repositorio:
+
+```bash
+docker compose up --build        # PWA y API en http://localhost:8080, Postgres en 127.0.0.1:5432
+curl http://localhost:8080/healthz   # {"status":"ok"}
+docker compose down              # detener (agrega -v para borrar los datos ficticios)
+```
+
+Los puertos solo escuchan en `127.0.0.1`. La contraseña de Postgres local es un valor de descarte (`local-dev-only`); se puede cambiar con la variable `LOCAL_DB_PASSWORD` en un archivo `.env` que Git ignora. Para trabajar sin contenedores, ver `backend/README.md` y `frontend/README.md`.
 
 ## 4. Flujos principales
 
@@ -165,3 +176,4 @@ El análisis de amenazas por límite está en `threat-model.md`.
 |---|---|---|
 | 0.1 | 2026-12-11 | Borrador inicial (PLAN de I0). |
 | 1.0 | 2026-12-11 | Aprobado por Aaron. |
+| 1.1 | 2026-12-11 | Cómo levantar el ambiente local (AC-OPS-01), agregado en IMPLEMENT (T-I0-04). |
