@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Aprobado v1.1** (2026-12-11) |
+| Estado | **Aprobado v1.2** (2026-12-11) |
 | Fase | 0 (SPECIFY: visión) |
 | Autor | Aaron, con asistencia de Claude |
 | Fecha | 2026-12-11 |
@@ -51,6 +51,7 @@ Un asesor personal de perfumería para iPhone que me dice, en menos de 30 segund
 | CE-4 | La rotación mejora: ningún perfume queda sin usar más de N semanas sin que yo lo decida | Indicador de rotación (N se define en la especificación) |
 | CE-5 | Costo operativo mensual ≤ 10 USD | Facturación de proveedores |
 | CE-6 | Aprendizaje: la ontología responde sus preguntas de competencia y queda documentada como pieza de portafolio | Pruebas de preguntas de competencia en verde |
+| CE-7 | Seguridad: ningún secreto en el repositorio, modelo de amenazas revisado en cada incremento y ningún hallazgo alto abierto de OWASP MASVS o API Security Top 10 al cerrar un incremento | Escaneo de secretos activo y sin alertas; sección de seguridad en el REVIEW de cada incremento (ver `roadmap.md` §4) |
 
 ## 7. Restricciones y supuestos
 
@@ -95,6 +96,8 @@ Gestión de colección, recomendación diaria explicada, widget, registro de uso
 
 ## 10. Decisiones pendientes derivadas de esta visión
 
+> **Estado vigente:** el estado actualizado de estos elementos se lleva en `docs/risks-and-decisions.md`. Esta tabla se conserva como registro de cuándo se identificaron.
+
 | ID | Decisión | Opciones | Cuándo |
 |---|---|---|---|
 | DP-1 | ~~Distribución de la app~~ **Resuelta 2026-12-11:** PWA primero, nativo después. Se formaliza como ADR en la fase PLAN. | — | — |
@@ -108,3 +111,4 @@ Gestión de colección, recomendación diaria explicada, widget, registro de uso
 |---|---|---|
 | 1.0 | 2026-12-11 | Versión aprobada inicial. |
 | 1.1 | 2026-12-11 | Aaron decide PWA primero y app nativa con widget después (resuelve DP-1). |
+| 1.2 | 2026-12-11 | Se agrega CE-7 (seguridad), aprobado al cierre de la Fase 0; el estado de las DP pasa a `risks-and-decisions.md`. |

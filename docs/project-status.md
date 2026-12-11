@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Última actualización | 2026-12-11 |
-| Fase actual | **Fase 0: cierre** (pendiente de aprobación de Aaron) |
+| Fase actual | **Fase 0: documentos aprobados**; falta que Aaron declare cerrada la fase |
 | Siguiente paso | Al cerrar la Fase 0: SPECIFY y PLAN de **I0 Fundaciones**, solo con aprobación de Aaron |
 
 > Este documento se actualiza en cada PR que cambie el estado del proyecto (P14). Refleja el estado real, no el deseado.
@@ -12,12 +12,12 @@
 
 | Documento | Versión | Estado |
 |---|---|---|
-| `docs/vision.md` | 1.1 | Aprobado |
+| `docs/vision.md` | 1.2 | Aprobado |
 | `docs/constitution.md` | 1.0 | Aprobado |
-| `docs/mvp.md` | 1.0 | Aprobado |
-| `docs/ontology/competency-questions.md` | 1.0 | Aprobado |
-| `docs/risks-and-decisions.md` | 0.1 | Borrador |
-| `docs/roadmap.md` | 0.1 | Borrador |
+| `docs/mvp.md` | 1.1 | Aprobado |
+| `docs/ontology/competency-questions.md` | 1.1 | Aprobado |
+| `docs/risks-and-decisions.md` | 1.0 | Aprobado |
+| `docs/roadmap.md` | 1.0 | Aprobado |
 | `docs/project-status.md` | — | Este documento |
 
 ### Documentos pendientes de crear
@@ -56,7 +56,7 @@ Los de impacto alto y probabilidad media o alta. Detalle en `risks-and-decisions
 ## 4. REVIEW de la Fase 0
 
 ### Resultados
-- Visión, constitución, MVP y preguntas de competencia aprobados y fusionados en `main` (PR #1, #2 y #3).
+- Visión, constitución, MVP y preguntas de competencia aprobados y fusionados en `main` (PR #1, #2 y #3); riesgos, roadmap y estado aprobados el 2026-12-11.
 - Decisión clave: **PWA primero**, app nativa con widget después (DP-1).
 - MVP acotado a inventario, recomendación con clima y registro de uso, sin LLM, en 3 incrementos más I0.
 - Riesgos, supuestos y DP consolidados en un registro único; CE-7 de seguridad agregado.

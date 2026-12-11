@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Borrador v0.1** (pendiente de aprobación) |
+| Estado | **Aprobado v1.0** (2026-12-11) |
 | Fase | 0 (cierre) |
 | Fecha | 2026-12-11 |
-| Depende de | `vision.md` v1.1, `mvp.md` v1.0, `risks-and-decisions.md` |
+| Depende de | `vision.md` v1.2, `mvp.md` v1.1, `risks-and-decisions.md` |
 
 > **Sin fechas comprometidas** (Decisión aprobada). Las duraciones son estimaciones en semanas de unas 10 horas, contadas desde el inicio de I0 (semana S0). Se recalculan en el REVIEW de cada etapa con la velocidad real.
 
@@ -85,3 +85,4 @@ Se mantienen los criterios CE-1 a CE-6 de `vision.md` §6, medidos a 6 meses del
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 2026-12-11 | Borrador inicial con las respuestas de Aaron del cierre de la Fase 0. |
+| 1.0 | 2026-12-11 | Aprobado por Aaron. |

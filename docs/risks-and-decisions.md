@@ -2,10 +2,10 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Borrador v0.1** (pendiente de aprobación) |
+| Estado | **Aprobado v1.0** (2026-12-11) |
 | Fase | 0 (cierre) |
 | Fecha | 2026-12-11 |
-| Depende de | `vision.md` v1.1, `constitution.md` v1.0, `mvp.md` v1.0, `ontology/competency-questions.md` v1.0 |
+| Depende de | `vision.md` v1.2, `constitution.md` v1.0, `mvp.md` v1.1, `ontology/competency-questions.md` v1.1 |
 
 > **Fuente única del estado.** Este archivo es el único lugar donde se actualiza el estado de riesgos, supuestos y decisiones pendientes (DP). Los documentos de origen conservan sus tablas como contexto histórico de cuando se identificaron. Si hay diferencia, gana este registro (Decisión aprobada, 2026-12-11).
 
@@ -89,3 +89,4 @@
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 2026-12-11 | Borrador: consolida riesgos, supuestos y DP de los documentos aprobados; agrega R-PRJ-1..9, DP-13 y DP-14. |
+| 1.0 | 2026-12-11 | Aprobado por Aaron. |

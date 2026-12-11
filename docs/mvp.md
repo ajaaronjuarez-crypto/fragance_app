@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | **Aprobado v1.0** (2026-12-11) |
+| Estado | **Aprobado v1.1** (2026-12-11) |
 | Fase | 0 (SPECIFY: MVP) |
 | Autor | Aaron, con asistencia de Claude |
 | Fecha | 2026-12-11 |
@@ -132,6 +132,8 @@ Tras 4 semanas de uso del incremento I2, Aaron califica una muestra de explicaci
 
 ## 9. Riesgos específicos del MVP
 
+> **Estado vigente:** el estado actualizado de estos elementos se lleva en `docs/risks-and-decisions.md`. Esta tabla se conserva como registro de cuándo se identificaron.
+
 | ID | Riesgo | Mitigación propuesta |
 |---|---|---|
 | R-MVP-1 | Capturar notas y acordes a mano de 12 perfumes toma más de lo previsto | Vocabulario controlado y fuentes oficiales de las marcas como referencia preferente |
@@ -142,6 +144,8 @@ Tras 4 semanas de uso del incremento I2, Aaron califica una muestra de explicaci
 | R-MVP-6 | La ontología consume el tiempo del MVP | Limitarla a lo que exige el MVP; ampliar después |
 
 ## 10. Decisiones pendientes para la fase PLAN
+
+> **Estado vigente:** el estado actualizado de estos elementos se lleva en `docs/risks-and-decisions.md`. Esta tabla se conserva como registro de cuándo se identificaron.
 
 | ID | Decisión |
 |---|---|
@@ -158,3 +162,4 @@ Tras 4 semanas de uso del incremento I2, Aaron califica una muestra de explicaci
 |---|---|---|
 | 0.1 | 2026-12-11 | Borrador inicial con las respuestas de Aaron a las preguntas de clarificación. |
 | 1.0 | 2026-12-11 | Aprobado por Aaron. |
+| 1.1 | 2026-12-11 | Notas que remiten a `risks-and-decisions.md` para el estado de riesgos y DP. Sin cambios de alcance. |
