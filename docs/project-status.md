@@ -4,7 +4,7 @@
 |---|---|
 | Última actualización | 2026-12-11 |
 | Fase actual | **I0 Fundaciones:** IMPLEMENT en curso desde 2026-12-11 (fase A) |
-| Siguiente paso | PR 2: runbooks de configuración de GitHub, GCP y Neon (T-I0-01, 06, 07, 08) |
+| Siguiente paso | Aaron ejecuta los runbooks de `infra/` (T-I0-01, 06, 07, 08); después, PR 3: despliegue y spike temprano (T-I0-09, 10) |
 
 > Este documento se actualiza en cada PR que cambie el estado del proyecto (P14). Refleja el estado real, no el deseado.
 
@@ -87,3 +87,4 @@ Los de impacto alto y probabilidad media o alta. Detalle en `risks-and-decisions
 | 2026-12-11 | PLAN de I0 aprobado: plan, contrato de autenticación, 6 ADR, arquitectura, seguridad, modelo de amenazas y glosario; spec v1.1 (dominio); repositorio público. |
 | 2026-12-11 | TASKS de I0 aprobado: 27 tareas en 3 fases; acceptance v1.2 (AC-OPS-04). |
 | 2026-12-11 | IMPLEMENT de I0 iniciado: PR 1 con esqueleto de backend y frontend, imagen de contenedor, `docker compose` y CI (T-I0-02 a 05). |
+| 2026-12-11 | PR 1 fusionado (#8). PR 2: runbooks de GitHub, GCP y Neon en `infra/` y `dependabot.yml` (T-I0-01, 06, 07, 08). |
