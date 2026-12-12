@@ -4,7 +4,7 @@
 |---|---|
 | Última actualización | 2026-12-11 |
 | Fase actual | **I0 Fundaciones:** IMPLEMENT en curso desde 2026-12-11 (fase A) |
-| Siguiente paso | Aaron ejecuta los runbooks de `infra/` (T-I0-01, 06, 07, 08); después, PR 3: despliegue y spike temprano (T-I0-09, 10) |
+| Siguiente paso | Aaron ejecuta los runbooks de `infra/` (T-I0-01, 06 a 10); el resultado del spike de passkeys decide si arranca la fase B |
 
 > Este documento se actualiza en cada PR que cambie el estado del proyecto (P14). Refleja el estado real, no el deseado.
 
@@ -22,6 +22,7 @@
 | `docs/specs/foundations/acceptance.md` | 1.2 | Aprobado |
 | `docs/specs/foundations/plan.md` | 1.0 | Aprobado |
 | `docs/specs/foundations/tasks.md` | 1.0 | Aprobado (27 tareas) |
+| `docs/specs/foundations/spike-pwa-ios.md` | 0.1 | En curso (T-I0-10) |
 | `docs/specs/foundations/contracts/auth-api.yaml` | 1.0 | Aprobado |
 | `docs/adr/` (ADR-0001 a 0006) | — | Aprobados |
 | `docs/architecture.md` | 1.1 | Aprobado (v1.1: ambiente local) |
@@ -37,7 +38,6 @@
 | `data-sources.md` | SPECIFY de I1 |
 | `evaluation.md` | SPECIFY de I2 |
 | `docs/specs/<funcionalidad>/` (spec, plan, tasks, acceptance, contracts) | SPECIFY de cada incremento |
-| `docs/specs/foundations/spike-pwa-ios.md` | IMPLEMENT de I0 |
 
 ## 2. Resumen de decisiones pendientes
 
@@ -88,3 +88,4 @@ Los de impacto alto y probabilidad media o alta. Detalle en `risks-and-decisions
 | 2026-12-11 | TASKS de I0 aprobado: 27 tareas en 3 fases; acceptance v1.2 (AC-OPS-04). |
 | 2026-12-11 | IMPLEMENT de I0 iniciado: PR 1 con esqueleto de backend y frontend, imagen de contenedor, `docker compose` y CI (T-I0-02 a 05). |
 | 2026-12-11 | PR 1 fusionado (#8). PR 2: runbooks de GitHub, GCP y Neon en `infra/` y `dependabot.yml` (T-I0-01, 06, 07, 08). |
+| 2026-12-11 | PR 2 fusionado (#9). PR 3: `deploy.yml`, job `migrate`, pantalla temporal del spike y `spike-pwa-ios.md` (T-I0-09, 10). |

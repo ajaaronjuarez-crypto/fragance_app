@@ -35,12 +35,15 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/app/.venv/bin:${PATH}" \
     APP_STATIC_DIR=/app/static \
-    PORT=8080
+    PORT=8080 \
+    SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 RUN groupadd --system --gid 10001 app \
     && useradd --system --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
 WORKDIR /app
 COPY --from=backend-deps --chown=root:root /app /app
 COPY --from=frontend --chown=root:root /build/dist /app/static
+# psycopg's bundled libpq/OpenSSL ignores the Debian trust store unless SSL_CERT_FILE is
+# set; without it, sslmode=verify-full&sslrootcert=system fails (TM-21, verified locally).
 USER 10001:10001
 EXPOSE 8080
 # --no-access-log: uvicorn's access log includes the client IP (FND-PRV-02); the app
